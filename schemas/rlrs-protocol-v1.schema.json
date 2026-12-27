@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rlrs.studio/schemas/rlrs-protocol-v1.schema.json",
+  "title": "RLRS-Protocol v1.0.0 Message Envelope",
+  "description": "JSON Schema for RLRS-Protocol control-plane messages over WebSocket. File payload bytes are carried by Pumice; this schema only covers semantic control messages.",
+  "type": "object",
+  "required": ["v", "id"],
+  "properties": {
+    "v": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/uuid" },
+    "type": { "enum": ["request", "response", "event", "announce"], "default": "request" },
+    "from": { "$ref": "#/$defs/endpoint" },
+    "to": { "$ref": "#/$defs/endpoint" },
+    "action": { "$ref": "#/$defs/action" },
+    "params": { "type": "object" },
+    "status": { "type": "string" },
+    "result": {},
+    "error": { "oneOf": [{ "$ref": "#/$defs/error" }, { "type": "null" }] },
+    "auth": { "$ref": "#/$defs/auth" },
+    "via": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/endpoint" }
+    },
+    "ts": { "type": "integer", "minimum": 0 },
+    "ttl": { "type": "integer", "minimum": 1, "default": 30 },
+    "app_id": { "$ref": "#/$defs/appId" },
+    "device_id": { "$ref": "#/$defs/uuid" },
+    "instance_id": { "$ref": "#/$defs/uuid" },
+    "ip": { "type": "string" },
+    "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "protocol_version": { "const": "1.0" },
+    "app_version": { "type": "string" },
+    "capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capability" },
+      "uniqueItems": true
+    },
+    "pending_capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capability" },
+      "uniqueItems": true
+    },
+    "trust_required": { "type": "boolean", "default": true },
+    "link": { "$ref": "#/$defs/linkCapability" }
+  },
+  "allOf": [
+    {
+      "if": { "not": { "required": ["type"] } },
+      "then": {
+        "if": { "required": ["status"] },
+        "then": {
+          "properties": { "status": { "$ref": "#/$defs/responseStatus" } }
+        },
+        "else": {
+          "required": ["from", "to", "action", "params"]
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "request" } }, "required": ["type"] },
+      "then": { "required": ["from", "to", "action", "params"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "response" } }, "required": ["type"] },
+      "then": {
+        "required": ["status"],
+        "properties": { "status": { "$ref": "#/$defs/responseStatus" } }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "event" } }, "required": ["type"] },
+      "then": { "required": ["from", "action", "params"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "announce" } }, "required": ["type"] },
+      "then": {
+        "required": ["app_id", "device_id", "ip", "port", "capabilities"],
+        "properties": { "status": { "$ref": "#/$defs/announceStatus" } }
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "file.offer" } }, "required": ["action"] },
+      "then": { "properties": { "params": { "$ref": "#/$defs/fileOfferParams" } } }
+    },
+    {
+      "if": { "properties": { "action": { "const": "file.accept" } }, "required": ["action"] },
+      "then": { "properties": { "params": { "$ref": "#/$defs/fileAcceptParams" } } }
+    },
+    {
+      "if": { "properties": { "action": { "const": "file.commit" } }, "required": ["action"] },
+      "then": { "properties": { "params": { "$ref": "#/$defs/fileCommitParams" } } }
+    },
+    {
+      "if": { "properties": { "action": { "const": "file.abort" } }, "required": ["action"] },
+      "then": { "properties": { "params": { "$ref": "#/$defs/fileAbortParams" } } }
+    }
+  ],
+  "$defs": {
+    "uuid": { "type": "string", "format": "uuid" },
+    "appId": {
+      "type": "string",
+      "enum": [
+        "rlrs.brain", "rlrs.pumice", "rlrs.stratic", "rlrs.chert",
+        "rlrs.basalt", "rlrs.breccia", "rlrs.lapidyn", "rlrs.geode",
+        "rlrs.magnetite", "rlrs.rhyolite", "rlrs.bedrock", "rlrs.agate",
+        "rlrs.lithic", "rlrs.cobble"
+      ]
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["app_id"],
+      "properties": {
+        "app_id": { "$ref": "#/$defs/appId" },
+        "device_id": { "$ref": "#/$defs/uuid" },
+        "instance_id": { "$ref": "#/$defs/uuid" }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^(PING|PONG|DISCOVER|FILE_TRANSFER|EXEC_COMMAND|[a-z][a-z0-9]*\\.[a-zA-Z][a-zA-Z0-9_]*)$"
+    },
+    "capability": { "$ref": "#/$defs/action" },
+    "responseStatus": { "enum": ["ok", "accepted", "rejected", "error"] },
+    "announceStatus": { "enum": ["online", "busy", "degraded", "offline"] },
+    "linkCapability": {
+      "type": "object",
+      "properties": {
+        "can_initiate_quic": { "type": "boolean" },
+        "can_host_quic": { "type": "boolean" }
+      },
+      "required": ["can_initiate_quic", "can_host_quic"],
+      "additionalProperties": false
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "token": { "type": "string" },
+        "nonce": { "type": "string" },
+        "sig": { "type": "string" },
+        "entry_digest": { "type": "string" },
+        "public_digest": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "E_AUTH_REQUIRED", "E_AUTH_FAILED", "E_FORBIDDEN",
+            "E_CAPABILITY_MISSING", "E_NOT_FOUND", "E_INVALID_PARAMS",
+            "E_BUSY", "E_TIMEOUT", "E_TRANSFER_REJECTED",
+            "E_HASH_MISMATCH", "E_UNSUPPORTED_VERSION", "E_ROUTE_NOT_FOUND"
+          ]
+        },
+        "message": { "type": "string" },
+        "detail": {}
+      },
+      "additionalProperties": false
+    },
+    "fileOfferParams": {
+      "type": "object",
+      "required": ["transfer_id", "name", "size", "sha256"],
+      "properties": {
+        "transfer_id": { "$ref": "#/$defs/uuid" },
+        "name": { "type": "string", "minLength": 1 },
+        "size": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+        "mime": { "type": "string" },
+        "chunk_size": { "type": "integer", "minimum": 1, "default": 262144 },
+        "direction": { "enum": ["push", "pull"] },
+        "expires_at": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "fileAcceptParams": {
+      "type": "object",
+      "required": ["transfer_id", "accept"],
+      "properties": {
+        "transfer_id": { "$ref": "#/$defs/uuid" },
+        "accept": { "type": "boolean" },
+        "offset": { "type": "integer", "minimum": 0, "default": 0 },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "fileCommitParams": {
+      "type": "object",
+      "required": ["transfer_id", "sha256"],
+      "properties": {
+        "transfer_id": { "$ref": "#/$defs/uuid" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "fileAbortParams": {
+      "type": "object",
+      "required": ["transfer_id"],
+      "properties": {
+        "transfer_id": { "$ref": "#/$defs/uuid" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

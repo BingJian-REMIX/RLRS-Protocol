@@ -1,0 +1,85 @@
+{
+  "protocol_version": "1.0",
+  "date": "2026-12-27",
+  "apps": [
+    { "number": 1,  "app_id": "rlrs.brain",     "name": "RLRS-Brain", "layer": "core",     "status": "undeveloped" },
+    { "number": 2,  "app_id": "rlrs.pumice",    "name": "Pumice",     "layer": "core",     "status": "library-only" },
+    { "number": 3,  "app_id": "rlrs.stratic",   "name": "Stratic",    "layer": "core",     "status": "released", "version": "0.7.0" },
+    { "number": 4,  "app_id": "rlrs.chert",     "name": "Chert",      "layer": "desktop",  "status": "released", "version": "2.5.6" },
+    { "number": 5,  "app_id": "rlrs.basalt",    "name": "Basalt",     "layer": "desktop",  "status": "released", "version": "1.9.0" },
+    { "number": 6,  "app_id": "rlrs.breccia",   "name": "Breccia",    "layer": "desktop",  "status": "released", "version": "1.3.1" },
+    { "number": 7,  "app_id": "rlrs.lapidyn",   "name": "Lapidyn",    "layer": "desktop",  "status": "in-development", "milestone": "M1" },
+    { "number": 8,  "app_id": "rlrs.geode",     "name": "Geode",      "layer": "desktop",  "status": "early-development", "version": "0.2.0" },
+    { "number": 9,  "app_id": "rlrs.magnetite", "name": "Magnetite",  "layer": "desktop",  "status": "undeveloped" },
+    { "number": 10, "app_id": "rlrs.rhyolite",  "name": "Rhyolite",   "layer": "desktop",  "status": "released", "version": "0.1.0" },
+    { "number": 11, "app_id": "rlrs.bedrock",   "name": "Bedrock",    "layer": "desktop",  "status": "undeveloped" },
+    { "number": 12, "app_id": "rlrs.agate",     "name": "Agate",      "layer": "mobile",   "status": "released", "version": "0.7" },
+    { "number": 13, "app_id": "rlrs.lithic",    "name": "Lithic",     "layer": "mobile",   "status": "unreleased" },
+    { "number": 14, "app_id": "rlrs.cobble",    "name": "Cobble",     "layer": "mobile",   "status": "undeveloped" }
+  ],
+  "excluded": ["Cobalt", "CodeDaily", "多Code"],
+  "core_actions": [
+    { "action": "PING",          "level": "L0" },
+    { "action": "PONG",          "level": "L0" },
+    { "action": "DISCOVER",      "level": "L0" },
+    { "action": "FILE_TRANSFER", "level": "L1" },
+    { "action": "EXEC_COMMAND",  "level": "L2" }
+  ],
+  "file_transfer_actions": [
+    { "action": "file.offer",  "level": "L1" },
+    { "action": "file.accept", "level": "L1" },
+    { "action": "file.commit", "level": "L1" },
+    { "action": "file.abort",  "level": "L1" }
+  ],
+  "system_actions": [
+    { "action": "status.changed",         "level": "L0", "type": "event" },
+    { "action": "audit.action.executed",  "level": "L0", "type": "event" },
+    { "action": "auth.challenge",         "level": "L0" },
+    { "action": "auth.verify",            "level": "L0" }
+  ],
+  "capabilities": [
+    { "capability": "chert.installModpack",  "provider": "rlrs.chert",     "level": "L1", "callers": ["rlrs.agate"] },
+    { "capability": "basalt.mountImage",     "provider": "rlrs.basalt",    "level": "L1", "callers": ["rlrs.agate", "rlrs.lapidyn"] },
+    { "capability": "basalt.extractJava8",   "provider": "rlrs.basalt",    "level": "L1", "callers": ["rlrs.chert"] },
+    { "capability": "basalt.syncArtifact",   "provider": "rlrs.basalt",    "level": "L1", "callers": ["rlrs.stratic"] },
+    { "capability": "basalt.vhdSnapshot",    "provider": "rlrs.basalt",    "level": "L1", "callers": ["rlrs.rhyolite"] },
+    { "capability": "stratic.commitPush",    "provider": "rlrs.stratic",   "level": "L2", "callers": ["rlrs.agate"] },
+    { "capability": "stratic.syncArtifact",  "provider": "rlrs.stratic",   "level": "L1", "callers": ["rlrs.basalt", "rlrs.magnetite"] },
+    { "capability": "stratic.notifyChange",  "provider": "rlrs.chert",     "level": "L0", "type": "event", "callers": ["rlrs.stratic"] },
+    { "capability": "stratic.triggerSync",   "provider": "rlrs.stratic",   "level": "L1", "callers": ["rlrs.lapidyn"] },
+    { "capability": "magnetite.transcode",   "provider": "rlrs.magnetite", "level": "L1", "callers": ["rlrs.basalt", "rlrs.chert"] },
+    { "capability": "cobble.clipboard.set",  "provider": "rlrs.cobble",    "level": "L2", "callers": ["rlrs.chert"] },
+    { "capability": "lithic.signChallenge",  "provider": "rlrs.lithic",    "level": "L2", "callers": ["rlrs.pumice", "rlrs.agate", "rlrs.brain"] },
+    { "capability": "lithic.gitCredential",  "provider": "rlrs.lithic",    "level": "L2", "callers": ["rlrs.agate"] },
+    { "capability": "breccia.analyze",       "provider": "rlrs.breccia",   "level": "L1", "callers": ["rlrs.lapidyn", "rlrs.rhyolite"] },
+    { "capability": "breccia.analyzeBatch",  "provider": "rlrs.breccia",   "level": "L1", "callers": ["rlrs.rhyolite"] },
+    { "capability": "breccia.diff",          "provider": "rlrs.breccia",   "level": "L1", "callers": [] },
+    { "capability": "breccia.export",        "provider": "rlrs.breccia",   "level": "L1", "callers": [] },
+    { "capability": "breccia.jobsGet",       "provider": "rlrs.breccia",   "level": "L1", "callers": [] }
+  ],
+  "brain_reserved_high_privilege": [
+    { "action": "File.Delete",  "level": "L2", "platform": "mobile" },
+    { "action": "Git.Commit",   "level": "L2", "platform": "mobile" },
+    { "action": "System.Info",  "level": "L2", "platform": "mobile" },
+    { "action": "System.Tap",   "level": "L2", "platform": "mobile" }
+  ],
+  "ecosystem_links": [
+    { "id": 1,  "caller": "rlrs.agate",   "callee": "rlrs.chert",     "action": "chert.installModpack" },
+    { "id": 2,  "caller": "rlrs.agate",   "callee": "rlrs.basalt",    "action": "basalt.mountImage" },
+    { "id": 3,  "caller": "rlrs.agate",   "callee": "rlrs.stratic",   "action": "stratic.commitPush" },
+    { "id": 4,  "caller": "rlrs.chert",   "callee": "rlrs.basalt",    "action": "basalt.extractJava8" },
+    { "id": 5,  "caller": "rlrs.basalt",  "callee": "rlrs.stratic",   "action": "stratic.syncArtifact" },
+    { "id": 6,  "caller": "rlrs.stratic", "callee": "rlrs.chert",     "action": "stratic.notifyChange" },
+    { "id": 7,  "caller": "rlrs.magnetite", "callee": "rlrs.stratic", "action": "stratic.syncArtifact" },
+    { "id": 8,  "caller": "rlrs.basalt|rlrs.chert", "callee": "rlrs.magnetite", "action": "magnetite.transcode" },
+    { "id": 9,  "caller": "rlrs.chert",   "callee": "rlrs.cobble",    "action": "cobble.clipboard.set" },
+    { "id": 10, "caller": "rlrs.lithic",  "callee": "rlrs.pumice|rlrs.agate", "action": "lithic.signChallenge|lithic.gitCredential" },
+    { "id": 11, "caller": "rlrs.rhyolite","callee": "rlrs.basalt",    "action": "basalt.vhdSnapshot" },
+    { "id": 12, "caller": "rlrs.lapidyn", "callee": "rlrs.basalt|rlrs.stratic|rlrs.breccia", "action": "basalt.mountImage|stratic.triggerSync|breccia.analyze" }
+  ],
+  "error_codes": [
+    "E_AUTH_REQUIRED", "E_AUTH_FAILED", "E_FORBIDDEN", "E_CAPABILITY_MISSING",
+    "E_NOT_FOUND", "E_INVALID_PARAMS", "E_BUSY", "E_TIMEOUT",
+    "E_TRANSFER_REJECTED", "E_HASH_MISMATCH", "E_UNSUPPORTED_VERSION", "E_ROUTE_NOT_FOUND"
+  ]
+}
