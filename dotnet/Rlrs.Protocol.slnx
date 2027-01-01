@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Rlrs.Protocol/Rlrs.Protocol.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Rlrs.Protocol.Tests/Rlrs.Protocol.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/RlrsE2E/RlrsE2E.csproj" />
+  </Folder>
+</Solution>

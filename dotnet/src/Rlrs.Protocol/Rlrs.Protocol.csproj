@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <Version>1.0.0</Version>
+    <PackageId>Rlrs.Protocol</PackageId>
+    <Authors>RLRS Studio</Authors>
+    <AssemblyName>Rlrs.Protocol</AssemblyName>
+    <RootNamespace>Rlrs.Protocol</RootNamespace>
+    <Description>RLRS-Protocol v1.0 C# SDK：信封、能力注册表、授权、文件流转状态机、WebSocket /rlrs 控制面、UDP 47624 发现与 Pumice 守护进程桥接</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/BingJian-REMIX/RLRS-Protocol</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <!-- 机器可读能力注册表随程序集分发，避免运行时依赖规范仓路径 -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\registry\capabilities.json" LogicalName="Rlrs.Protocol.registry.capabilities.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Rlrs.Protocol.Tests" />
+  </ItemGroup>
+
+  <!-- 零外部 NuGet 依赖：只用 BCL（System.Net.WebSockets、HttpListener、System.Security.Cryptography） -->
+
+</Project>

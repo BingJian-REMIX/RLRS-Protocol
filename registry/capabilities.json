@@ -3,7 +3,7 @@
   "date": "2026-12-27",
   "apps": [
     { "number": 1,  "app_id": "rlrs.brain",     "name": "RLRS-Brain", "layer": "core",     "status": "undeveloped" },
-    { "number": 2,  "app_id": "rlrs.pumice",    "name": "Pumice",     "layer": "core",     "status": "library-only" },
+    { "number": 2,  "app_id": "rlrs.pumice",    "name": "Pumice",     "layer": "core",     "status": "daemon", "version": "0.2.2" },
     { "number": 3,  "app_id": "rlrs.stratic",   "name": "Stratic",    "layer": "core",     "status": "released", "version": "0.7.0" },
     { "number": 4,  "app_id": "rlrs.chert",     "name": "Chert",      "layer": "desktop",  "status": "released", "version": "2.5.6" },
     { "number": 5,  "app_id": "rlrs.basalt",    "name": "Basalt",     "layer": "desktop",  "status": "released", "version": "1.9.0" },
