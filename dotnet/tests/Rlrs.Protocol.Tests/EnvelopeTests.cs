@@ -68,8 +68,11 @@ public sealed class EnvelopeTests
         Assert.True(ActionNames.IsValid("basalt.mountImage"));
         Assert.True(ActionNames.IsValid("file.offer"));
         Assert.True(ActionNames.IsValid("file.Offer")); // Schema 允许点分后大写首字母
+        Assert.True(ActionNames.IsValid("cobble.clipboard.set")); // 注册表里的多段业务 action（联动 #9）
         Assert.False(ActionNames.IsValid("File.offer"));
         Assert.False(ActionNames.IsValid("file."));
+        Assert.False(ActionNames.IsValid("cobble..set"));
+        Assert.False(ActionNames.IsValid("cobble.clipboard."));
     }
 
     [Fact]

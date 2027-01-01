@@ -40,7 +40,7 @@ public static partial class AppIds
 /// <summary>Action / capability 命名规则（SPEC §2、Schema $defs.action）。</summary>
 public static partial class ActionNames
 {
-    [GeneratedRegex("^(PING|PONG|DISCOVER|FILE_TRANSFER|EXEC_COMMAND|[a-z][a-z0-9]*\\.[a-zA-Z][a-zA-Z0-9_]*)$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex("^(PING|PONG|DISCOVER|FILE_TRANSFER|EXEC_COMMAND|[a-z][a-z0-9]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+)$", RegexOptions.CultureInvariant)]
     private static partial Regex Pattern();
 
     public const string Ping = "PING";
