@@ -2,7 +2,7 @@
 
 RLRS 生态 14 项软件的统一通信语义规范（通信规范，不占应用编号）。
 
-> v1.0.0 · 2026-12-27 定稿 · 依据 `RLRS生态产品矩阵.md` 与 `RLRS生态联动缺口清单_20261227.md`
+> v1.0.1 · 2026-12-27 定稿 / 2027-01-01 补丁（多段点分 action，`Rlrs.Protocol` SDK 1.0.1）· 依据 `RLRS生态产品矩阵.md` 与 `RLRS生态联动缺口清单_20261227.md`
 
 ## 分层边界
 
@@ -20,8 +20,8 @@ RLRS 生态 14 项软件的统一通信语义规范（通信规范，不占应�
 
 - `SPEC.md` — 规范正文（范围、信封、发现、鉴权、文件流转、action、权限、迁移）
 - `schemas/rlrs-protocol-v1.schema.json` — 统一 JSON Schema
-- `registry/capabilities.json` — 14 项 `app_id`、能力权限表（含 Breccia / Lithic / Rhyolite 等已实现 provider 的 `*.` action）、12 条联动映射、错误码
-- `dotnet/` — **C# SDK v1.0.0**（`Rlrs.Protocol`：信封、能力注册表、授权、文件流转状态机、WebSocket `/rlrs` 控制面、UDP 47624 发现、Pumice 守护进程桥接；21 项测试 + 双守护进程 E2E 探针），详见 `dotnet/README.md`
+- `registry/capabilities.json` — 14 项 `app_id`、能力权限表（含 Breccia / Lithic / Rhyolite / Cobble 等已实现或接入中 provider 的 `*.` action，含多段 `cobble.clipboard.set`）、12 条联动映射、错误码
+- `dotnet/` — **C# SDK v1.0.1**（`Rlrs.Protocol`：信封、能力注册表、授权、文件流转状态机、WebSocket `/rlrs` 控制面、UDP 47624 发现、Pumice 守护进程桥接；22 项测试 + 双守护进程 E2E 探针），详见 `dotnet/README.md`
 
 ## 实施顺序
 

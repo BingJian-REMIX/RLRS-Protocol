@@ -1,6 +1,6 @@
-# RLRS-Protocol 规范 v1.0.0
+# RLRS-Protocol 规范 v1.0.1
 
-> 定稿日期：2026-12-27
+> 定稿日期：2026-12-27；补丁修订：2027-01-01（v1.0.1，向后兼容）
 > 状态：正式定稿（Normative）
 > 依据：`RLRS生态产品矩阵.md`（14 项生态软件、准入规则、联动规则）、`RLRS生态联动缺口清单_20261227.md`（P0 底座缺口与 12 条联动差距），并核对 `Pumice-P2P`、`Lithic`、`Breccia`、`Basalt`、`Rhyolite` 现有源码。
 > 规范仓库：`RLRS-protocol/RLRS-Protocol`（RLRS-Protocol 为通信规范，不占 14 项应用编号）。
@@ -35,8 +35,8 @@
 | `device_id` | UUID v4 字符串 | 设备级稳定标识，同一设备的所有应用共享；安装时生成并持久化 |
 | `instance_id` | UUID v4 字符串 | 应用进程实例标识，用于区分同机多开与重启后的旧会话 |
 | `endpoint` | `{app_id, device_id, instance_id}` | 消息 `from` / `to` 的完整端点类型 |
-| `capability` | `<域>.<动词>` | 能力声明的最小单位，声明即承诺实现对应 action；如 `basalt.mountImage` |
-| `action` | 核心大写 / 业务点分小写 | 核心四动作 `PING`/`PONG`/`DISCOVER`/`FILE_TRANSFER`/`EXEC_COMMAND`；文件流转 `file.*`；业务 `<app>.<verb>` |
+| `capability` | `<域>.<动作>[.<子动作>]*` | 能力声明的最小单位，声明即承诺实现对应 action；如 `basalt.mountImage`、`cobble.clipboard.set` |
+| `action` | 核心大写 / 业务多段点分小写 | 核心五动作 `PING`/`PONG`/`DISCOVER`/`FILE_TRANSFER`/`EXEC_COMMAND`；文件流转 `file.*`；业务 `<app>.<verb>[.<subverb>]*`，正则 `^[a-z][a-z0-9]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$`（v1.0.1 起允许多段，如 `cobble.clipboard.set`；与 `$defs.action` 和 C# SDK `ActionNames` 一致） |
 | `service_name` | `rlrs.<slug>` | Pumice 服务表具名服务名；Brain 汇流服务名固定 `rlrs` |
 
 2.1 `app_id` 与命名沿革无关：旧称 Aether→Stratic、Pebble→Agate、Granite→Bedrock 等仅影响仓库名，`app_id` 一律取现名。

@@ -1,6 +1,6 @@
-# Rlrs.Protocol C# SDK（v1.0.0）
+# Rlrs.Protocol C# SDK（v1.0.1）
 
-RLRS-Protocol v1.0.0 的官方 C# 实现，`net10.0`、零外部 NuGet 依赖（仅 BCL），与 `Pumice.P2P` / `pumice-daemon` 配套。
+RLRS-Protocol v1.0.1 的官方 C# 实现，`net10.0`、零外部 NuGet 依赖（仅 BCL），与 `Pumice.P2P` / `pumice-daemon` 配套。v1.0.1 补丁：action 正则支持多段点分业务动作（如 `cobble.clipboard.set`），与 JSON Schema 和 SPEC §2 同步。
 
 **分层铁律**：本 SDK 只处理语义（信封、能力声明、授权、文件流转元数据、发现广播）；文件/媒体字节流由 Pumice 数据面 `xfer.<transfer_id>` 承载，本 SDK 绝不搬运业务字节流。
 
@@ -9,7 +9,7 @@ RLRS-Protocol v1.0.0 的官方 C# 实现，`net10.0`、零外部 NuGet 依赖（
 | 项目 | 说明 |
 |---|---|
 | `src/Rlrs.Protocol` | SDK 主库，随程序集内嵌 `registry/capabilities.json` |
-| `tests/Rlrs.Protocol.Tests` | 21 项单元与真实 WebSocket / UDP 回环测试 |
+| `tests/Rlrs.Protocol.Tests` | 22 项单元与真实 WebSocket / UDP 回环测试 |
 | `tools/RlrsE2E` | 双 `pumice-daemon` + SDK 真实 QUIC 隧道端到端探针 |
 
 ## 核心 API

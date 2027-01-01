@@ -15,7 +15,7 @@
     { "number": 11, "app_id": "rlrs.bedrock",   "name": "Bedrock",    "layer": "desktop",  "status": "undeveloped" },
     { "number": 12, "app_id": "rlrs.agate",     "name": "Agate",      "layer": "mobile",   "status": "released", "version": "0.7" },
     { "number": 13, "app_id": "rlrs.lithic",    "name": "Lithic",     "layer": "mobile",   "status": "unreleased" },
-    { "number": 14, "app_id": "rlrs.cobble",    "name": "Cobble",     "layer": "mobile",   "status": "undeveloped" }
+    { "number": 14, "app_id": "rlrs.cobble",    "name": "Cobble",     "layer": "mobile",   "status": "in-development" }
   ],
   "excluded": ["Cobalt", "CodeDaily", "多Code"],
   "core_actions": [
