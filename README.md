@@ -20,12 +20,12 @@ RLRS 生态 14 项软件的统一通信语义规范（通信规范，不占应�
 
 - `SPEC.md` — 规范正文（范围、信封、发现、鉴权、文件流转、action、权限、迁移）
 - `schemas/rlrs-protocol-v1.schema.json` — 统一 JSON Schema
-- `registry/capabilities.json` — 14 项 `app_id`、能力权限表、12 条联动映射、错误码
+- `registry/capabilities.json` — 14 项 `app_id`、能力权限表（含 Breccia / Lithic / Rhyolite 等已实现 provider 的 `*.` action）、12 条联动映射、错误码
 - `dotnet/` — **C# SDK v1.0.0**（`Rlrs.Protocol`：信封、能力注册表、授权、文件流转状态机、WebSocket `/rlrs` 控制面、UDP 47624 发现、Pumice 守护进程桥接；21 项测试 + 双守护进程 E2E 探针），详见 `dotnet/README.md`
 
 ## 实施顺序
 
-1. **P0 底座（C# 与字节流链路已落地，剩余跨语言/平台项）**：C# SDK 已就绪；Rust / TS / Kotlin SDK 待补；Pumice 守护进程 v0.2.1 已具备 `rlrs`/`rlrs.<app_id>`/`xfer.<uuid>` 服务路由、自动重连、断线重挂与具名服务代理；仍待 Android 加入者方案、Lithic 验签接入、Pumice 托盘与跨语言绑定（跨网段沿用握手码人工分发，不做 rendezvous/中继）。
+1. **P0 底座（C# 与字节流链路已落地，剩余跨语言/平台项）**：C# SDK 已就绪；Rust / TS / Kotlin SDK 待补；Pumice 守护进程 v0.2.2 已具备 `rlrs`/`rlrs.<app_id>`/`xfer.<uuid>` 服务路由、自动重连、断线重挂与具名服务代理；Lithic 侧 Ed25519 令牌权威与 `Lithic.Client` 已就绪（待 Pumice/Agate 生产代码切换引用）；仍待 Android 加入者方案、Pumice 托盘与跨语言绑定（跨网段沿用握手码人工分发，不做 rendezvous/中继）。
 2. **P1 已有 10 个软件接入**：Basalt↔Chert、Rhyolite→Basalt/Breccia、Lithic→Pumice/Agate、Lapidyn 右键钩子、Stratic→Chert 优先。
 3. **P2 补齐 4 个缺失软件**：Cobble → Magnetite → Bedrock → Agate 云端文件 AI。
 4. **P3**：最后开发 RLRS-Brain，经本协议发现在线器官与能力后统一调度。

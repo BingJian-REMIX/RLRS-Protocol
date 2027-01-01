@@ -55,7 +55,13 @@
     { "capability": "breccia.analyzeBatch",  "provider": "rlrs.breccia",   "level": "L1", "callers": ["rlrs.rhyolite"] },
     { "capability": "breccia.diff",          "provider": "rlrs.breccia",   "level": "L1", "callers": [] },
     { "capability": "breccia.export",        "provider": "rlrs.breccia",   "level": "L1", "callers": [] },
-    { "capability": "breccia.jobsGet",       "provider": "rlrs.breccia",   "level": "L1", "callers": [] }
+    { "capability": "breccia.jobsGet",       "provider": "rlrs.breccia",   "level": "L1", "callers": [] },
+    { "capability": "rhyolite.listSandboxes","provider": "rlrs.rhyolite",  "level": "L1", "callers": [] },
+    { "capability": "rhyolite.getSandbox",   "provider": "rlrs.rhyolite",  "level": "L1", "callers": [] },
+    { "capability": "rhyolite.scan",         "provider": "rlrs.rhyolite",  "level": "L1", "callers": [] },
+    { "capability": "rhyolite.status",       "provider": "rlrs.rhyolite",  "level": "L1", "callers": [] },
+    { "capability": "rhyolite.stopSandbox",  "provider": "rlrs.rhyolite",  "level": "L1", "callers": [] },
+    { "capability": "rhyolite.runSandbox",   "provider": "rlrs.rhyolite",  "level": "L2", "callers": [] }
   ],
   "brain_reserved_high_privilege": [
     { "action": "File.Delete",  "level": "L2", "platform": "mobile" },

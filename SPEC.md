@@ -265,6 +265,17 @@
 
 10.2 Brain 能力继承：手机 Brain 收到面向 Agate 文件操作的请求时，可追加 `via` 并以自身 `auth.token` 转发到 Agate；被叫方按 `to.app_id` 执行，响应沿 `via` 逆序返回。
 
+10.3 Rhyolite 自有能力（`provider = rlrs.rhyolite`，同步登记于 `registry/capabilities.json` 的 `capabilities`）：
+
+| Action | 级别 | 语义 |
+|---|---|---|
+| `rhyolite.listSandboxes` | L1 | 返回沙盒配置列表 |
+| `rhyolite.getSandbox` | L1 | 按 `id` 查询单个沙盒（不存在返回 `E_NOT_FOUND`） |
+| `rhyolite.scan` | L1 | 对 `path` 或沙盒 `id` 执行四级扫描链并返回风险结论 |
+| `rhyolite.status` | L1 | 返回沙盒运行状态 |
+| `rhyolite.stopSandbox` | L1 | 终止运行中的沙盒进程树 |
+| `rhyolite.runSandbox` | L2 | 以 detach 模式启动沙盒；**默认关闭**，仅 `--allow-remote-run` 显式开启，未开启时返回 `E_CAPABILITY_MISSING` |
+
 ---
 
 ## 11. 版本协商与兼容性

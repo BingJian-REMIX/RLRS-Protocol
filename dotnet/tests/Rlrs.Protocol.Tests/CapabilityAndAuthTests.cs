@@ -46,6 +46,28 @@ public sealed class CapabilityAndAuthTests
     }
 
     [Fact]
+    public void 内嵌注册表收录Rhyolite自有能力与权限级别()
+    {
+        var reg = CapabilityRegistry.Default;
+        string[] l1 =
+        [
+            "rhyolite.listSandboxes", "rhyolite.getSandbox", "rhyolite.scan",
+            "rhyolite.status", "rhyolite.stopSandbox",
+        ];
+        foreach (var action in l1)
+        {
+            Assert.True(reg.IsKnownAction(action), action);
+            Assert.Equal(AccessLevel.L1, reg.GetRequiredLevel(action));
+            Assert.Contains(AppIds.Rhyolite, reg.GetProviders(action));
+            Assert.Contains(action, reg.GetDeclaredCapabilities(AppIds.Rhyolite));
+        }
+        Assert.True(reg.IsKnownAction("rhyolite.runSandbox"));
+        Assert.Equal(AccessLevel.L2, reg.GetRequiredLevel("rhyolite.runSandbox"));
+        Assert.Contains(AppIds.Rhyolite, reg.GetProviders("rhyolite.runSandbox"));
+        Assert.Equal(6, reg.GetDeclaredCapabilities(AppIds.Rhyolite).Count);
+    }
+
+    [Fact]
     public void 令牌签发验签过期与篡改()
     {
         var authority = new DefaultTokenAuthority();
