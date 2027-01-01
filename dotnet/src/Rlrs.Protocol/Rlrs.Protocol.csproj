@@ -15,12 +15,16 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/BingJian-REMIX/RLRS-Protocol</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/BingJian-REMIX/RLRS-Protocol</PackageProjectUrl>
+    <PackageTags>rlrs;protocol;json-rpc;p2p;capabilities;mdns;websocket</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 
   <!-- 机器可读能力注册表随程序集分发，避免运行时依赖规范仓路径 -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\..\registry\capabilities.json" LogicalName="Rlrs.Protocol.registry.capabilities.json" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
